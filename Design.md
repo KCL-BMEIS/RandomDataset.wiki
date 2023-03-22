@@ -15,7 +15,7 @@ There is also a test routine `print_csv_test` which creates a simple schema, gen
 
 The main application loop as implemented in `generate_dataset` reads the specified schema file which is expected to return a list of generators. Each generator is expected to produce one dataset. These objects are visited in order in a loop and used to write to a specified destination path, this will fill in a single database file or produce multiple files with that destination as prefix. This is illustrated here:
 
-![generate_dataset](https://user-images.githubusercontent.com/17726042/226905086-bf6cd87d-cca5-47bc-9dc1-9a04d8992664.png)
+![main_loop](https://user-images.githubusercontent.com/17726042/226935441-5a222e95-7373-4b70-aeb3-92350860c53b.png)
 
 ## schemaparser
 
