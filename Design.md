@@ -31,6 +31,23 @@ Shown here is the class diagram for `FieldGen` and a few of its subclasses:
 
 ![fields](https://user-images.githubusercontent.com/17726042/226906732-090b06dc-ddb8-4b75-9dda-d97de08fa7af.png)
 
+The design intent with these classes is to keep the data generation decoupled from dataset representation and storage. `FieldGen` instances mostly do not depend on what `Dataset` object may be storing them or whatever fields are present, however they can communicate through a simple shared state mechanism provided by the `Dataset` class if sharing is needed. Most field objects however can ignore this component and be defined in simple ways with random state generators. 
+
+For example, the `IntFieldGen` class generates integers randomly within a given range using the `RandomState` object `self.R`:
+
+```python
+class IntFieldGen(FieldGen):
+    def __init__(
+        self, name: str, vmin: int = 0, vmax: int = 100, rand_state: OptRandStateType = None, shared_state_name=None
+    ):
+        super().__init__(name, FieldTypes.INTEGER, rand_state, shared_state_name)
+        self.vmin: int = vmin
+        self.vmax: int = vmax
+
+    def generate(self, shape: OptShapeType = None):
+        return self.R.randint(self.vmin, self.vmax, shape)
+```
+
 ## dataset 
 
 The `Dataset` class represents a set of fields (columns) and provides methods for accessing data by row or column. Generators use datasets as the source of data to write to a destination. If fields need to share data amongst themselves when generating, such as linked fields, sharing is done through the dataset's shared storage mechanism.
