@@ -2,7 +2,8 @@ This page describes the design of the RandomDataset library.
 
 # Modules Overview
 
-![RandomDataset drawio](https://user-images.githubusercontent.com/17726042/226705592-831dfcdb-19cd-46ba-a32d-decac848ad78.png)
+![modules](https://user-images.githubusercontent.com/17726042/226904849-d830ff80-76c1-4fc1-b86f-a5dd6da064b4.png)
+
 
 The library is composed of the following main modules:
 
@@ -14,8 +15,7 @@ There is also a test routine `print_csv_test` which creates a simple schema, gen
 
 The main application loop as implemented in `generate_dataset` reads the specified schema file which is expected to return a list of generators. Each generator is expected to produce one dataset. These objects are visited in order in a loop and used to write to a specified destination path, this will fill in a single database file or produce multiple files with that destination as prefix. This is illustrated here:
 
-![generate_dataset](https://user-images.githubusercontent.com/17726042/226902733-95a1fda6-ce70-474e-8e62-3a017ce70114.png)
-
+![generate_dataset](https://user-images.githubusercontent.com/17726042/226905086-bf6cd87d-cca5-47bc-9dc1-9a04d8992664.png)
 
 ## schemaparser
 
@@ -29,8 +29,7 @@ The base `FieldGen` class is inherited by specialised types to produce specific 
 
 Shown here is the class diagram for `FieldGen` and a few of its subclasses:
 
-![fields](https://user-images.githubusercontent.com/17726042/226903247-6b8b211d-8a55-474c-9fd9-ab128d00f454.png)
-
+![fields](https://user-images.githubusercontent.com/17726042/226906732-090b06dc-ddb8-4b75-9dda-d97de08fa7af.png)
 
 ## dataset 
 
