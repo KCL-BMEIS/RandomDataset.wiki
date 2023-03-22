@@ -27,6 +27,8 @@ Fields represent the columns of datasets in that they are queried by the `Datase
 
 The base `FieldGen` class is inherited by specialised types to produce specific sorts of data. For example, `IntFieldGen` to generate random integers, or `AlphaNameGen` which produces a first or last name chosen at random from an internal list. 
 
+Shown here is the class diagram for `FieldGen` and a few of its subclasses:
+
 ![fields](https://user-images.githubusercontent.com/17726042/226903247-6b8b211d-8a55-474c-9fd9-ab128d00f454.png)
 
 
@@ -40,3 +42,4 @@ Generators implement the data generation component of the library through subcla
 
 One subclass, `CSVGenerator`, is provided which generates comma-separated tables of data. Each dataset is written to its own file.
 
+![generators](https://user-images.githubusercontent.com/17726042/226903541-130206b7-1c73-4816-ac74-c75dbf0b4ead.png)
