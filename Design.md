@@ -27,6 +27,9 @@ Fields represent the columns of datasets in that they are queried by the `Datase
 
 The base `FieldGen` class is inherited by specialised types to produce specific sorts of data. For example, `IntFieldGen` to generate random integers, or `AlphaNameGen` which produces a first or last name chosen at random from an internal list. 
 
+![fields](https://user-images.githubusercontent.com/17726042/226903247-6b8b211d-8a55-474c-9fd9-ab128d00f454.png)
+
+
 ## dataset 
 
 The `Dataset` class represents a set of fields (columns) and provides methods for accessing data by row or column. Generators use datasets as the source of data to write to a destination. If fields need to share data amongst themselves when generating, such as linked fields, sharing is done through the dataset's shared storage mechanism.
