@@ -8,9 +8,14 @@ The library is composed of the following main modules:
 
 ## application
 
-This contains the entry point for the command line utility called `generate_dataset`. This routine the `click` library to expose it as a program which parses command line arguments and can produce helpful information with the `--help` flag. 
+This contains the entry point for the command line utility called `generate_dataset`. This routine uses the `click` library to expose it as a program which parses command line arguments and can produce helpful information with the `--help` flag. 
 
 There is also a test routine `print_csv_test` which creates a simple schema, generates data using it, then prints the results to stdout. 
+
+The main application loop as implemented in `generate_dataset` reads the specified schema file which is expected to return a list of generators. Each generator is expected to produce one dataset. These objects are visited in order in a loop and used to write to a specified destination path, this will fill in a single database file or produce multiple files with that destination as prefix. This is illustrated here:
+
+![generate_dataset](https://user-images.githubusercontent.com/17726042/226902733-95a1fda6-ce70-474e-8e62-3a017ce70114.png)
+
 
 ## schemaparser
 
